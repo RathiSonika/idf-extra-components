@@ -8,6 +8,7 @@ if(CONFIG_NAND_FLASH_ENABLE_BDL)
     endif()
 else()
     # Legacy init_device path — wait_ready corner cases need a direct device handle.
+    # BDL off ⇒ FTL is Dhara; exercise the legacy page API.
     list(APPEND src "test_spi_nand_flash.c" "test_spi_nand_wait_ready.c")
 endif()
 
