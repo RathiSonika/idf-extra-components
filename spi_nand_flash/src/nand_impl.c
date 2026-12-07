@@ -159,10 +159,8 @@ void nand_deinit_device(spi_nand_flash_device_t *handle)
     if (handle == NULL) {
         return;
     }
-#ifndef CONFIG_IDF_TARGET_LINUX
     free(handle->copy_buffer);
     free(handle->temp_buffer);
-#endif
     if (handle->mutex) {
         vSemaphoreDelete(handle->mutex);
     }
@@ -219,6 +217,8 @@ static void nand_sleep_us(spi_nand_flash_device_t *dev, uint32_t delay_us)
                  delay_us);
         esp_timer_stop(dev->wait_timer);
     }
+}
+
 /**
  * True when this chip may need a page-sized RAM buffer for nand_copy:
  * plane-select column encoding, multi-LUN IDM limits, odd/even IDM parity, or

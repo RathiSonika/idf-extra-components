@@ -23,6 +23,7 @@ esp_err_t spi_nand_flash_wl_get_blockdev(esp_blockdev_handle_t nand_bdl,
     ESP_RETURN_ON_FALSE(nand_bdl != NULL, ESP_ERR_INVALID_ARG, TAG, "nand_bdl cannot be NULL");
     ESP_RETURN_ON_FALSE(out_bdl_handle_ptr != NULL, ESP_ERR_INVALID_ARG, TAG,
                         "out_bdl_handle_ptr cannot be NULL");
+    *out_bdl_handle_ptr = NULL;
     ESP_LOGE(TAG, "spi_nand_flash_wl_get_blockdev() requires an in-tree FTL (Dhara). "
              "Select CONFIG_NAND_FLASH_FTL_DHARA, or use nand_flash_get_blockdev() "
              "for raw flash access");
@@ -255,6 +256,9 @@ esp_err_t spi_nand_flash_wl_get_blockdev(esp_blockdev_handle_t nand_bdl, esp_blo
     ESP_RETURN_ON_FALSE(nand_bdl->ops->erase != NULL, ESP_ERR_INVALID_STATE, TAG, "Flash BDL erase operation is required");
     ESP_RETURN_ON_FALSE(nand_bdl->ops->ioctl != NULL, ESP_ERR_INVALID_STATE, TAG, "Flash BDL ioctl operation is required");
     ESP_RETURN_ON_FALSE(nand_bdl->ops->release != NULL, ESP_ERR_INVALID_STATE, TAG, "Flash BDL release operation is required");
+
+    ESP_RETURN_ON_FALSE(dev->ops_priv_data == NULL, ESP_ERR_INVALID_STATE, TAG,
+                        "FTL already attached to this Flash BDL");
 
     // Initialize ops with dhara operations
     esp_err_t ret = nand_ftl_attach(dev);

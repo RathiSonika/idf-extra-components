@@ -36,7 +36,7 @@ else()
                      "src/spi_nand_oper.c"
                      "src/nand_onfi_crc.c")
 
-    list(APPEND priv_reqs esp_mmi esp_timer)
+    list(APPEND priv_reqs esp_mm esp_timer)
 
     if("${IDF_VERSION_MAJOR}.${IDF_VERSION_MINOR}" VERSION_GREATER "5.3")
         list(APPEND reqs esp_driver_spi)

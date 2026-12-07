@@ -51,7 +51,7 @@ esp_err_t spi_nand_flash_init_device(spi_nand_flash_config_t *config, spi_nand_f
 
     ret = (*handle)->ops->init(*handle, NULL);
     if (ret != ESP_OK) {
-        ESP_LOGE(TAG, "Failed to initialize wear-leveling layer: %s", esp_err_to_name(ret));
+        ESP_LOGE(TAG, "Failed to initialize FTL: %s", esp_err_to_name(ret));
         goto fail;
     }
 
@@ -241,7 +241,7 @@ esp_err_t spi_nand_flash_deinit_device(spi_nand_flash_device_t *handle)
     ret = nand_emul_deinit(handle);
 #endif
 #if !CONFIG_NAND_FLASH_FTL_NONE
-    nand_wl_detach_ops(handle);
+    nand_ftl_detach(handle);
 #endif
     nand_deinit_device(handle);
     return ret;
@@ -257,6 +257,7 @@ esp_err_t spi_nand_flash_init_with_layers(spi_nand_flash_config_t *config,
     ESP_RETURN_ON_FALSE(config && wl_bdl, ESP_ERR_INVALID_ARG, TAG, "Invalid arguments");
 
 #if CONFIG_NAND_FLASH_FTL_NONE
+    *wl_bdl = NULL;
     ESP_LOGE(TAG, "spi_nand_flash_init_with_layers() requires an in-tree FTL (Dhara). "
              "Select CONFIG_NAND_FLASH_FTL_DHARA, or use nand_flash_get_blockdev() "
              "for raw flash access");

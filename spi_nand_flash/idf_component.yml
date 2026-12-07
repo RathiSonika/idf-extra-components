@@ -11,6 +11,6 @@ dependencies:
   espressif/dhara:
     version: "1.*"
     override_path: "../dhara"
-    require: public
+    require: private
     rules:
       - if: "$CONFIG{NAND_FLASH_FTL_DHARA} == True"
